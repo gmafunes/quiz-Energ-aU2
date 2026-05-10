@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de Tecnología – Módulo 2</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #fff8e1; color: #333; margin: 20px; }
+  h1 { text-align: center; color: #ff9800; }
+  .pregunta { background: #fff; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 0 5px #ccc; }
+  .opcion { display: block; margin: 5px 0; }
+  .correcta { background-color: #c8e6c9; }
+  .incorrecta { background-color: #ffcdd2; }
+  #resultado { font-size: 1.2em; text-align: center; margin-top: 20px; }
+  button { background-color: #ff9800; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+  button:hover { background-color: #e68900; }
+</style>
+</head>
+<body>
+
+<h1>Quiz de Tecnología – Energía y Sistemas (Módulo 2)</h1>
+<div id="quiz"></div>
+<div id="resultado"></div>
+<button onclick="reiniciar()">Reiniciar Quiz</button>
+
+<script>
+const preguntas = [
+  { pregunta: "¿Qué tipo de energía se transforma en una caldera de combustión?", opciones: ["Química a térmica", "Eléctrica a mecánica", "Solar a eléctrica"], correcta: 0, explicacion: "La combustión transforma energía química en energía térmica." },
+  { pregunta: "¿Qué tipo de energía se aprovecha en una central mareomotriz?", opciones: ["Del viento", "De las mareas", "De la biomasa"], correcta: 1, explicacion: "La mareomotriz aprovecha el desnivel de las mareas para generar electricidad." },
+  { pregunta: "¿Qué tipo de energía se obtiene en una central térmica?", opciones: ["Solar", "Eléctrica a partir de combustibles fósiles", "Nuclear"], correcta: 1, explicacion: "Las centrales térmicas queman carbón, petróleo o gas para producir electricidad." },
+  { pregunta: "¿Qué tipo de energía se transforma en un generador eléctrico?", opciones: ["Mecánica a eléctrica", "Química a térmica", "Solar a nuclear"], correcta: 0, explicacion: "El generador convierte energía mecánica en eléctrica." },
+  { pregunta: "¿Qué caracteriza a los sistemas cerrados?", opciones: ["No intercambian materia ni energía", "Intercambian energía con el entorno", "Son naturales"], correcta: 0, explicacion: "Los sistemas cerrados no tienen intercambio con el medio." },
+  { pregunta: "¿Qué tipo de energía se aprovecha en la energía solar fotovoltaica?", opciones: ["Radiación solar a electricidad", "Calor del sol a agua caliente", "Movimiento del viento"], correcta: 0, explicacion: "Los paneles fotovoltaicos transforman radiación solar en electricidad." },
+  { pregunta: "¿Qué tipo de energía se aprovecha en la energía solar térmica?", opciones: ["Calor del sol para calentar agua", "Radiación solar a electricidad", "Combustión de biomasa"], correcta: 0, explicacion: "La solar térmica usa colectores para calentar agua con radiación solar." },
+  { pregunta: "¿Qué tipo de energía se aprovecha en la energía nuclear?", opciones: ["Fisión de átomos", "Combustión de fósiles", "Movimiento del agua"], correcta: 0, explicacion: "La energía nuclear se obtiene de la fisión de núcleos atómicos." },
+  { pregunta: "¿Qué tipo de energía se aprovecha en la energía eólica?", opciones: ["Movimiento del viento", "Radiación solar", "Combustión de fósiles"], correcta: 0, explicacion: "La eólica aprovecha la energía cinética del viento." },
+  { pregunta: "¿Qué tipo de energía se aprovecha en la energía hidráulica?", opciones: ["Caída del agua", "Radiación solar", "Combustión de fósiles"], correcta: 0, explicacion: "La hidráulica aprovecha la energía cinética y potencial del agua." }
+];
+
+let puntaje = 0;
+
+function mostrarQuiz() {
+  const quizDiv = document.getElementById("quiz");
+  quizDiv.innerHTML = "";
+  preguntas.forEach((p, i) => {
+    const div = document.createElement("div");
+    div.className = "pregunta";
+    div.innerHTML = `<strong>${i+1}. ${p.pregunta}</strong>`;
+    p.opciones.forEach((op, j) => {
+      const btn = document.createElement("button");
+      btn.className = "opcion";
+      btn.textContent = op;
+      btn.onclick = () => verificarRespuesta(i, j, btn);
+      div.appendChild(btn);
+    });
+    quizDiv.appendChild(div);
+  });
+}
+
+function verificarRespuesta(i, j, boton) {
+  const pregunta = preguntas[i];
+  const botones = boton.parentNode.querySelectorAll(".opcion");
+  botones.forEach(b => b.disabled = true);
+  if (j === pregunta.correcta) {
+    boton.classList.add("correcta");
+    puntaje++;
+  } else {
+    boton.classList.add("incorrecta");
+    botones[pregunta.correcta].classList.add("correcta");
+  }
+  const exp = document.createElement("p");
+  exp.textContent = "💡 " + pregunta.explicacion;
+  boton.parentNode.appendChild(exp);
+  document.getElementById("resultado").textContent = `Puntaje: ${puntaje}/${preguntas.length}`;
+  if (document.querySelectorAll(".opcion:disabled").length === preguntas.length * 3) {
+    mostrarMensajeFinal();
+  }
+}
+
+function mostrarMensajeFinal() {
+  let mensaje = "";
+  if (puntaje <= 5) mensaje = "¡Álvaro, buen intento! Repasá un poco más y vas a mejorar.";
+  else if (puntaje <= 8) mensaje = "¡Muy bien! Tenés buena base, seguí practicando.";
+  else mensaje = "¡Excelente trabajo, Álvaro! Sos un crack en Tecnología.";
+  document.getElementById("resultado").textContent += " – " + mensaje;
+}
+
+function reiniciar() {
+  puntaje = 0;
+  document.getElementById("resultado").textContent = "";
+  mostrarQuiz();
+}
+
+mostrarQuiz();
+</script>
+
+</body>
+</html>
